@@ -6,6 +6,7 @@ import (
 	"io"
 
 	"github.com/zricethezav/gitleaks/v8/config"
+	"github.com/zricethezav/gitleaks/v8/version"
 )
 
 type SarifReporter struct {
@@ -39,7 +40,7 @@ func (r *SarifReporter) getTool() Tool {
 	tool := Tool{
 		Driver: Driver{
 			Name:            driver,
-			SemanticVersion: version,
+			SemanticVersion: version.Version,
 			InformationUri:  "https://github.com/gitleaks/gitleaks",
 			Rules:           r.getRules(),
 		},
